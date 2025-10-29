@@ -1,23 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Siskiyou County BKR5000 2025 Load Manual</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; }
-    embed { width: 100%; height: 100%; border: none; }
+    html,body {height:100%; margin:0;}
+    .loading {display:flex;align-items:center;justify-content:center;height:100%;font-family:Arial,Helvetica,sans-serif;}
   </style>
 </head>
 <body>
-  <embed src="BKR5000-Load-Manual.pdf" type="application/pdf">
+  <div class="loading">Opening manual…</div>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js')
-        .then(reg => console.log('SW registered', reg))
-        .catch(err => console.error('SW registration failed', err));
+    // Try to open the PDF directly so the browser's PDF viewer shows full toolbar.
+    // If the browser blocks direct navigation when within an installed PWA, fallback to embedding.
+    const pdfUrl = "BKR5000-Load-Manual.pdf";
+    function openPdf() {
+      // First attempt: navigate to the PDF (will open native PDF viewer / browser viewer)
+      window.location.replace(pdfUrl);
     }
+    // Give the page a moment to mount then navigate
+    setTimeout(openPdf, 100);
   </script>
 </body>
 </html>
